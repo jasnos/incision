@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Veilatch app mark: Veymica family shield + "V" monogram with a keyhole latch. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b7cff"/><stop offset="1" stop-color="#3b2fb8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#0f1020"/>
+  <path d="M64 14 L106 30 V62 C106 88 88 106 64 116 C40 106 22 88 22 62 V30 Z" fill="url(#g)"/>
+  <path d="M64 24 L96 36 V62 C96 82 82 97 64 105 C46 97 32 82 32 62 V36 Z" fill="#0f1020" opacity=".3"/>
+  <path d="M38 42 H52.5 L64 67 L75.5 42 H90 L68.5 88 Q64 96 59.5 88 Z" fill="#e9eaf3"/>
+  <circle cx="64" cy="74.2" r="3.4" fill="#3b2fb8"/>
+  <path d="M62.4 76 H65.6 L66.6 84.5 H61.4 Z" fill="#3b2fb8"/>
+</svg>
