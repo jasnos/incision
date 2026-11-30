@@ -297,7 +297,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .founder-role { margin-top: 3px; font-size: 14.5px; color: var(--muted); }
 .founder blockquote { margin-top: 16px; }
 .founder blockquote p { font-family: var(--font-display); font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -.022em; line-height: 1.25; text-wrap: balance; }
-.founder-text { margin-top: 22px; max-width: 600px; font-size: 18px; color: var(--muted); }
 .founder-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 30px; }
 .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--accent-hi); }
 .link-arrow svg { width: 16px; height: 16px; transition: transform .2s; }
