@@ -261,7 +261,7 @@
     var q = new URLSearchParams(location.search).get("lang");
     if (q && I18N[q]) return q;
     try { var saved = localStorage.getItem("incision-lang"); if (saved && I18N[saved]) return saved; } catch (e) { /* ignore */ }
-    return /^pl\b/i.test(navigator.language || "") ? "pl" : "en";
+    return "en"; // English by default; Polish only after picking it with the switch
   }
 
   document.querySelectorAll(".lang button").forEach(function (b) {
