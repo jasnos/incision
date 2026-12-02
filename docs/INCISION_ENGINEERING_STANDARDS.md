@@ -7,7 +7,7 @@ Shared technical standards for every Incision project: the studio site (incision
   Incision repository carries an identical copy at the same path, so the rules travel with each repository even
   when it is cloned alone. Edit the canonical copy only, then propagate it (§10). A copy that differs from the
   canonical one is a bug.
-- **Standard version:** 1 (2026-12-02). Raise it with every change and add a line to §13.
+- **Standard version:** 2 (2026-12-02). Raise it with every change and add a line to §13.
 
 ---
 
@@ -93,9 +93,9 @@ architectural, organisational and visual foundations wherever that is justified.
 
 | Kind | Where it is shown | Shape and background | Source / tool |
 |---|---|---|---|
-| Browser favicon (ICO, SVG, PNG 16/32) | tabs, bookmarks, history, Safari sidebar & start page | **full-bleed square, opaque**, no rounding | `site/favicon.svg` → `tools/icons` |
-| Apple Touch Icon 180 | iOS home screen, Safari Favourites/start page, macOS "Add to Dock" | full-bleed square, opaque – the OS applies its own corner mask | same |
-| Manifest icons 192/512 (`purpose: any`) | Android shortcuts, browser app lists | full-bleed square, opaque | same |
+| Browser favicon (ICO, SVG, PNG 16/32) | tabs, bookmarks, history, Safari sidebar & start page | **the logo tile: rounded, transparent corners** | `site/favicon.svg` → `tools/icons` |
+| Apple Touch Icon 180 | iOS home screen, Safari Favourites/start page, macOS "Add to Dock" | the same rounded tile (the shape proven in Safari Favourites) | same |
+| Manifest icons 192/512 (`purpose: any`) | Android shortcuts, browser app lists | the same rounded tile | same |
 | Maskable icons | Android adaptive icons of *installed* web apps | mark inside the 80 % safe zone | **not used** – marketing sites are not installable (`display: browser`); add only with a real web app |
 | Native macOS app icon | Dock, Finder, App Switcher | Apple's grid: rounded tile with transparent surround | each app's own generator (`scripts/make_icon.swift`, `Resources/make_icon.swift`) – out of scope here |
 | Logo on the page | site header, footers, sibling links | rounded tile (`assets/icon.svg`), transparent corners are fine on the page | brand files (`Resources/brand`, `Resources/web/icon.svg`) |
@@ -107,7 +107,7 @@ backgrounds (light, dark, tinted), sometimes on a contrast plate of their own.
 ### 4.2 Files and public URLs (identical on every site)
 
 ```
-/favicon.svg            the only hand-edited source – brand mark on a full-bleed tile
+/favicon.svg            the only hand-edited source – the logo tile (rounded, transparent corners)
 /favicon.ico            16, 32, 48 px · 32-bit · PNG-compressed entries · classic, unversioned fallback address
 /favicon-16x16.png
 /favicon-32x32.png
@@ -122,11 +122,15 @@ A separate 48 px PNG is not published: the 48 px image lives in `favicon.ico`, a
 
 ### 4.3 Design rules
 
-- `favicon.svg` = the product mark **unchanged** (geometry, proportions, colours) on a **square, opaque
-  background rect covering the whole viewBox** – the brand tile colour (`#0f1020` for the current family).
-  The rounded tile (`rx="28"` on the 128 grid) stays in the logo and the native app icon, not in web icons.
-- No transparency anywhere in web icons; no white or light mattes; no added outlines; no extra outer padding
-  beyond what the mark already has on its own grid.
+- `favicon.svg` = the product mark **unchanged** (geometry, proportions, colours) on the **logo tile**: a
+  full-size background `<rect>` in the brand tile colour (`#0f1020` for the current family) with the logo's
+  rounding (`rx="28"` on the 128 grid), **transparent outside the rounding**. In practice it is the logo SVG with
+  explicit `width`/`height`.
+- **Not full-bleed.** A square, edge-to-edge dark tile was tried (standard v1) and Safari 26 then drew a light
+  backing behind every site's favicon – white corners on all three, including Veymica, which had looked right
+  with the rounded tile (§6). The rounded tile with transparent corners is the proven shape.
+- Transparency only outside the rounding; the rim is anti-aliased in the tile colour – no white or light mattes,
+  fringes or added outlines; no extra outer padding beyond what the mark already has on its own grid.
 - Do not lighten brand colours or alter a mark to please one browser's undocumented heuristics.
 - SVG: SVG namespace, square `viewBox="0 0 N N"`, explicit equal `width`/`height`, self-contained (no external
   images, fonts, stylesheets or scripts; no `<text>`), under 4 KB.
@@ -207,15 +211,20 @@ twitter:card = summary_large_image · twitter:image · twitter:image:alt   (+ tw
 - Follow web standards; never depend on one browser's undocumented behaviour, and never try to force UI a site
   cannot control.
 - **Safari (macOS 26 Tahoe, iOS 26)** – what is known and what is not:
-  - Favourites / start page tiles use `apple-touch-icon` (full-bleed, Safari masks the corners).
+  - Favourites / start page tiles use `apple-touch-icon`; the rounded tile displays correctly there.
   - The sidebar in "Large" mode shows page thumbnails, not icons – browser behaviour, accepted.
   - Safari keeps its **own favicon cache**, independent of HTTP caching; a stale or placeholder icon (a letter
     monogram) can survive deploys. Resetting it is a client-side step (§8.3); a new icon URL helps but is not
     guaranteed to refresh every stored icon.
-  - In dark appearance Safari may draw a light backing behind favicons it judges too dark. The heuristic is
-    undocumented. Transparent corners let such a backing show through as white corners; a full-bleed opaque
-    tile leaves it nothing to show except, possibly, a thin ring if the backing is larger than the icon. We do
-    not lighten brand colours to avoid it.
+  - In dark appearance Safari draws a light rounded backing behind favicons it judges too dark against its UI;
+    the backing shows as white corners. The heuristic is undocumented. Observed on 2026-12-02 (Safari 26):
+    - rounded tile, transparent corners, large bright mark (Veymica) → no backing;
+    - the same tile with a small, mostly white-on-dark mark (Incision) → backing;
+    - an opaque square, dark to the edges (all three sites, standard v1) → backing on all three;
+    - white pixels baked into the corners (Veilatch before v1) → white corners regardless.
+    So: keep the rounded tile with transparent corners; a mark that still triggers the backing needs a
+    deliberate, brand-approved favicon variant (more visible mark or lighter tile) – decided per product, never
+    by lightening brand colours silently.
 - Playwright/WebKit or any engine test is **not** a substitute for checking Safari's own UI (sidebar, start
   page, tabs); that needs a manual check in Safari.
 
@@ -247,10 +256,10 @@ deterministic: running it twice changes nothing. `sync` (part of `build`) is als
 page – it gives the new page the head block.
 
 `check` fails on: missing files; PNGs that do not decode (CRC, zlib, filters), have the wrong size, carry
-metadata, lack sRGB, have **any non-opaque pixel**, or whose **corner pixels are not the tile colour** (catches
-white mattes baked into opaque pixels); an ICO with a bad header, overlapping or out-of-range entries, sizes
+metadata, lack sRGB, whose **corner pixels are not fully transparent** (catches white mattes baked into the
+corners), whose centre is not opaque, or whose anti-aliased rim is not the tile colour (light fringe); an ICO with a bad header, overlapping or out-of-range entries, sizes
 other than 16/32/48, non-32-bit or non-PNG entries; an SVG that is not self-contained, square, sized or
-full-bleed; a manifest missing standard keys, not `display: browser`, or with stale icons; a page without
+missing its rounded background tile; a manifest missing standard keys, not `display: browser`, or with stale icons; a page without
 exactly one current head block or with icon tags outside it.
 
 `check-live` fetches every icon (plain and versioned URL): HTTP 200, expected content type, no `immutable`,
@@ -270,7 +279,7 @@ current block.
    it). This clears every site's icon, not only ours.
 3. Open each site in light and dark appearance; check the tab, the sidebar (Compact and Large), the start page
    Favourites and a bookmark. Look for white corners, rings, monogram placeholders.
-4. iOS Safari: open each site, Share ▸ Add to Home Screen – the icon must be the full tile with system corners.
+4. iOS Safari: open each site, Share ▸ Add to Home Screen – the icon must be the tile without dark slivers.
 5. Record the result (date, Safari/macOS version, pass/fail per site) in the pull request.
 
 ## 9. Git and change workflow
@@ -300,7 +309,7 @@ current block.
 1. Repository layout from §2 (`site/`, `tools/`, `docs/`, `AGENTS.md`, `CLAUDE.md` containing `@AGENTS.md`).
 2. Copy this document and `tools/icons/` from `jasnos/incision`; add the project to the table in §2 and to the
    `SIBLINGS` list in `tools/standards/sync.sh`.
-3. Draw `site/favicon.svg` from the product mark (full-bleed tile), write `site.webmanifest` (§4.5), run
+3. Make `site/favicon.svg` from the logo tile (§4.3), write `site.webmanifest` (§4.5), run
    `web_icons.py build`.
 4. `404.html`, `robots.txt`, `sitemap.xml`, `_headers` and `_redirects` with the shared blocks (§3, §7).
 5. Page metadata per §5; OG images 1200×630 via `tools/og/`.
@@ -321,3 +330,6 @@ configuration values.
 - **1 – 2026-12-02.** First version: ecosystem rule, layout, hosting baseline, web icons (full-bleed favicons from
   one SVG, shared `tools/icons`, head block, manifest, caching, validation), page metadata, propagation and
   new-project procedure.
+- **2 – 2026-12-02.** Web icons go back to the rounded logo tile with transparent corners (v1's full-bleed tile made
+  Safari 26 show a light backing behind every site's favicon). Validator: transparent corners, opaque centre,
+  no light fringe. Safari observations recorded in §6.

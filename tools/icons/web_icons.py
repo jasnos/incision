@@ -9,11 +9,12 @@ Python standard library only; run it with `python3 -I`.
     python3 -I tools/icons/web_icons.py check-live URL…    validate a deployment over HTTP (status, MIME, bytes, 404s)
 
 The site is ./site when the repo has one, otherwise the repo root. Its only hand-edited input is favicon.svg:
-the brand mark on a full-bleed, opaque square (no rounded corners, no transparency). Everything else is derived:
+the logo tile – the brand mark on its rounded tile, transparent outside the rounding (Safari draws a light backing
+behind square, edge-to-edge dark favicons; see the standard §6). Everything else is derived:
 
     favicon.ico            16, 32, 48 px, 32-bit, PNG-compressed
     favicon-16x16.png      favicon-32x32.png
-    apple-touch-icon.png   180 px (iOS / macOS Safari apply their own corner mask)
+    apple-touch-icon.png   180 px
     icon-192x192.png       icon-512x512.png       web app manifest ("purpose": "any", not maskable)
     site.webmanifest       "icons" rewritten; every other key is left as written
     every page's <head>    one identical icon block between <!-- web-icons --> markers
@@ -254,9 +255,9 @@ def check_svg(data, errors):
     shapes = [el for el in root if el.tag.split("}")[-1] not in ("defs", "title", "desc", "metadata")]
     bg = shapes[0] if shapes else None
     if len(box) == 4 and (bg is None or bg.tag.split("}")[-1] != "rect" or bg.get("x", "0") != "0" or bg.get("y", "0") != "0"
-                          or bg.get("width") != box[2] or bg.get("height") != box[3] or bg.get("rx") or bg.get("ry")
+                          or bg.get("width") != box[2] or bg.get("height") != box[3] or not float(bg.get("rx") or 0)
                           or bg.get("opacity") or bg.get("fill-opacity") or bg.get("fill") in (None, "none", "transparent")):
-        errors.append("favicon.svg: the first shape must be a full-size, square-cornered, opaque background <rect>")
+        errors.append("favicon.svg: the first shape must be the full-size, opaque, rounded (rx) background tile <rect>")
 
 
 def check():
@@ -280,16 +281,20 @@ def check():
             errors.append(f"{label}: carries metadata chunks {sorted(set(types) - {t.decode() for t in KEEP_CHUNKS})}")
         if "sRGB" not in types:
             errors.append(f"{label}: no sRGB chunk")
-        clear = sum(1 for a in rgba[3::4] if a != 255)
-        if clear:
-            corners = [rgba[i * 4 + 3] for i in (0, w - 1, (h - 1) * w, h * w - 1)]
-            errors.append(f"{label}: {clear} of {w * h} pixels are not opaque (corner alpha {corners}) – "
-                          "web icons must be full-bleed")
-        # The corners must be the tile colour – catches white (or any) mattes baked into opaque pixels.
-        for i in (0, w - 1, (h - 1) * w, h * w - 1):
-            if bg and max(abs(a - b) for a, b in zip(rgba[i * 4:i * 4 + 3], bg)) > 3:
-                errors.append(f"{label}: corner pixel {tuple(rgba[i * 4:i * 4 + 4])} is not the background {bg}")
-                break
+        # Rounded tile: the corner pixels are fully transparent (a white or any other matte baked into them fails).
+        corners = [tuple(rgba[i * 4:i * 4 + 4]) for i in (0, w - 1, (h - 1) * w, h * w - 1)]
+        if any(c[3] != 0 for c in corners):
+            errors.append(f"{label}: corner pixels {corners} are not transparent – the tile must keep its rounded corners")
+        centre = (h // 2 * w + w // 2) * 4
+        if rgba[centre + 3] != 255:
+            errors.append(f"{label}: the centre is not opaque – the tile is missing")
+        # Anti-aliased rim: half-transparent pixels carry the tile colour, not a light fringe or halo.
+        if bg:
+            for i in range(0, len(rgba), 4):
+                if 64 <= rgba[i + 3] < 255 and max(abs(a - b) for a, b in zip(rgba[i:i + 3], bg)) > 24:
+                    errors.append(f"{label}: rim pixel {tuple(rgba[i:i + 4])} at ({i // 4 % w},{i // 4 // w}) is not "
+                                  f"the tile colour {bg} – light fringe")
+                    break
 
     for name, px in RASTERS.items():
         check_png(name, (SITE / name).read_bytes(), px)
