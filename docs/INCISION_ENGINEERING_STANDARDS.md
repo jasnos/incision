@@ -7,7 +7,7 @@ Shared technical standards for every Incision project: the studio site (incision
   Incision repository carries an identical copy at the same path, so the rules travel with each repository even
   when it is cloned alone. Edit the canonical copy only, then propagate it (§10). A copy that differs from the
   canonical one is a bug.
-- **Standard version:** 2 (2026-12-02). Raise it with every change and add a line to §13.
+- **Standard version:** 3 (2026-12-02). Raise it with every change and add a line to §13.
 
 ---
 
@@ -230,15 +230,22 @@ twitter:card = summary_large_image · twitter:image · twitter:image:alt   (+ tw
 
 ## 7. Caching and versioning
 
-- Fixed-name files (`/favicon.ico`, `/favicon.svg`, PNG icons): `Cache-Control: public, max-age=86400` – a day,
-  then revalidated by ETag. **Never `immutable`** on a file whose content can change under the same name.
+- Fixed-name files (`/favicon.ico`, `/favicon.svg`, PNG icons, `site.webmanifest`): `Cache-Control: public,
+  max-age=0, must-revalidate` from `_headers` – the same as the pages. **Never a longer `max-age` and never
+  `immutable`** on a file whose content can change under the same name (see the Cloudflare rule below).
 - Versioning: every icon URL in the head block and the manifest carries `?v=<first 10 hex of SHA-256 of all
   icon files>`; a changed icon is a new URL for every HTTP cache, without renaming files. `/favicon.ico` stays at
   its classic address for clients that request it implicitly.
-- `site.webmanifest`: `public, max-age=0, must-revalidate` (it is tiny and references the versioned icons).
 - `immutable` is reserved for files whose name carries their version (e.g. Veilatch `updates/Veilatch-1.0-45.pkg`).
-- Cloudflare: every Pages deploy replaces the edge copy, no manual purge needed. The zone's Browser Cache TTL
-  (4 h) applies to static extensions only when the origin asks for less; the 1-day icon rule is kept as written.
+- **Cloudflare edge cache.** On the custom domains the zone's cache sits in front of Pages, and a Pages deploy
+  does **not** purge it. Whatever `max-age` `_headers` gives a cacheable extension (`.ico`, `.png`, `.svg`, `.jpg`,
+  `.txt`) is how long the edge may keep serving the *old* file after a deploy – v1's `max-age=86400` kept the old
+  unversioned icons for a day (`cf-cache-status: HIT`). With `max-age=0, must-revalidate` the edge revalidates
+  with Pages every time. Browsers still receive the zone's Browser Cache TTL (4 h) for those extensions, which is
+  harmless because the pages reference versioned URLs.
+- Changed a fixed-name file that was ever served with a longer `max-age` (or an OG image)? Purge those URLs in the
+  Cloudflare dashboard (zone ▸ Caching ▸ Configuration ▸ Purge Cache ▸ Custom Purge), apex **and** `www`. `check-live`
+  reports an unversioned URL whose bytes differ from the repository.
 
 ## 8. Generation and validation
 
@@ -333,3 +340,5 @@ configuration values.
 - **2 – 2026-12-02.** Web icons go back to the rounded logo tile with transparent corners (v1's full-bleed tile made
   Safari 26 show a light backing behind every site's favicon). Validator: transparent corners, opaque centre,
   no light fringe. Safari observations recorded in §6.
+- **3 – 2026-12-02.** Icons and manifest revalidate on every request (`max-age=0, must-revalidate`): v1's one-day
+  `max-age` let Cloudflare's edge serve old unversioned icons after a deploy. Edge-cache rule and purge step in §7.

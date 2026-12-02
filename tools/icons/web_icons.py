@@ -365,7 +365,7 @@ def check_live(origins):
                 elif "immutable" in cache:
                     errors.append(f"{url}: Cache-Control {cache!r} – unversioned files must not be immutable")
                 elif name != "site.webmanifest" and body != (SITE / name).read_bytes():
-                    errors.append(f"{url}: differs from the local file (not deployed yet?)")
+                    errors.append(f"{url}: differs from the local file – not deployed yet, or an old copy in Cloudflare's edge cache (purge it; cf-cache-status/age show it)")
         for missing in ("/favicon-48x48.png", "/web-icons-check-missing.png", "/web-icons-check-missing/"):
             status, ctype, _, _ = fetch(origin + missing)
             if status != 404:
