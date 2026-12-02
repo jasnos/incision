@@ -1,20 +1,21 @@
 # Cloudflare Pages response headers.
 
 # --- Incision web icons (docs/INCISION_ENGINEERING_STANDARDS.md, "Caching") ---
-# Fixed file names, so never immutable: browsers keep them a day, then revalidate by ETag. Pages link them with
-# ?v=<content hash>, so a changed icon is a new URL anyway, and every deploy replaces Cloudflare's copy.
+# Revalidated on every request, like the pages: with a longer max-age Cloudflare's edge cache on the custom
+# domains keeps the old file after a deploy (Pages does not purge it). Browsers still get the zone's Browser
+# Cache TTL, and pages link the icons with ?v=<content hash>, so a changed icon is a new URL anyway.
 /favicon.ico
   Content-Type: image/vnd.microsoft.icon
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /favicon.svg
   Content-Type: image/svg+xml
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /favicon-*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /apple-touch-icon.png
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /icon-*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /site.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: public, max-age=0, must-revalidate
