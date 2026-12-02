@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects.
+
+# --- Incision web icons: addresses used before the standard ---
+/assets/favicon.svg /favicon.svg 301
+/android-chrome-192x192.png /icon-192x192.png 301
+/android-chrome-512x512.png /icon-512x512.png 301
+# --- end of web icons ---
