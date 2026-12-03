@@ -67,7 +67,7 @@ window.INCISION_APPS = [
     domain: "veilatch.com",
     icon: "assets/apps/veilatch.svg",
     platform: "macOS",
-    status: "soon",
+    status: "available",
     category: {
       en: "Privacy & App Protection",
       pl: "Prywatność i ochrona aplikacji"
