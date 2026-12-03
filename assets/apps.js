@@ -21,6 +21,45 @@
 
 window.INCISION_APPS = [
   {
+    id: "veilatch",
+    name: "Veilatch",
+    url: "https://veilatch.com/",
+    domain: "veilatch.com",
+    icon: "assets/apps/veilatch.svg",
+    platform: "macOS",
+    status: "available",
+    category: {
+      en: "Privacy & App Protection",
+      pl: "Prywatność i ochrona aplikacji"
+    },
+    tagline: {
+      en: "Your apps and files, behind a latch only you can open.",
+      pl: "Twoje aplikacje i pliki za zasuwą, którą otworzysz tylko Ty."
+    },
+    description: {
+      en: "Veilatch locks the Mac apps you choose behind your password, Touch ID or Apple Watch, and keeps your private files in encrypted vaults.",
+      pl: "Veilatch blokuje wybrane aplikacje na Macu Twoim hasłem, Touch ID lub Apple Watch, a prywatne pliki trzyma w szyfrowanych sejfach."
+    },
+    highlights: {
+      en: ["App Lock", "Touch ID & Apple Watch", "AES-256 vaults", "No account, no cloud"],
+      pl: ["Blokada aplikacji", "Touch ID i Apple Watch", "Sejfy AES-256", "Bez konta, bez chmury"]
+    },
+    preview: {
+      heading: { en: "Protected apps", pl: "Chronione aplikacje" },
+      rows: [
+        { icon: "photo", label: { en: "Photos", pl: "Zdjęcia" } },
+        { icon: "note",  label: { en: "Notes", pl: "Notatki" } },
+        { icon: "chat",  label: { en: "Messages", pl: "Wiadomości" } }
+      ],
+      popup: {
+        type: "lock",
+        icon: "fingerprint",
+        title: { en: "Photos is locked", pl: "Zdjęcia są zablokowane" },
+        text: { en: "Unlock with Touch ID", pl: "Odblokuj przez Touch ID" }
+      }
+    }
+  },
+  {
     id: "veymica",
     name: "Veymica",
     url: "https://veymica.com/",
@@ -57,45 +96,6 @@ window.INCISION_APPS = [
         time: { en: "now", pl: "teraz" },
         title: { en: "Failed unlock attempt", pl: "Nieudana próba odblokowania" },
         text: { en: "Someone typed a wrong password on your Mac.", pl: "Ktoś wpisał błędne hasło na Twoim Macu." }
-      }
-    }
-  },
-  {
-    id: "veilatch",
-    name: "Veilatch",
-    url: "https://veilatch.com/",
-    domain: "veilatch.com",
-    icon: "assets/apps/veilatch.svg",
-    platform: "macOS",
-    status: "available",
-    category: {
-      en: "Privacy & App Protection",
-      pl: "Prywatność i ochrona aplikacji"
-    },
-    tagline: {
-      en: "Your apps and files, behind a latch only you can open.",
-      pl: "Twoje aplikacje i pliki za zasuwą, którą otworzysz tylko Ty."
-    },
-    description: {
-      en: "Veilatch locks the Mac apps you choose behind your password, Touch ID or Apple Watch, and keeps your private files in encrypted vaults.",
-      pl: "Veilatch blokuje wybrane aplikacje na Macu Twoim hasłem, Touch ID lub Apple Watch, a prywatne pliki trzyma w szyfrowanych sejfach."
-    },
-    highlights: {
-      en: ["App Lock", "Touch ID & Apple Watch", "AES-256 vaults", "No account, no cloud"],
-      pl: ["Blokada aplikacji", "Touch ID i Apple Watch", "Sejfy AES-256", "Bez konta, bez chmury"]
-    },
-    preview: {
-      heading: { en: "Protected apps", pl: "Chronione aplikacje" },
-      rows: [
-        { icon: "photo", label: { en: "Photos", pl: "Zdjęcia" } },
-        { icon: "note",  label: { en: "Notes", pl: "Notatki" } },
-        { icon: "chat",  label: { en: "Messages", pl: "Wiadomości" } }
-      ],
-      popup: {
-        type: "lock",
-        icon: "fingerprint",
-        title: { en: "Photos is locked", pl: "Zdjęcia są zablokowane" },
-        text: { en: "Unlock with Touch ID", pl: "Odblokuj przez Touch ID" }
       }
     }
   }
