@@ -1,13 +1,14 @@
 # Incision engineering standards
 
 Shared technical standards for every Incision project: the studio site (incision.dev) and every product
-(Veilatch – veilatch.com, Veymica – veymica.com, and every product that follows).
+(Veilatch – veilatch.com, Veymica – veymica.com, FloaTime – incision.dev/floatime/, and every product that
+follows).
 
 - **Canonical copy:** `docs/INCISION_ENGINEERING_STANDARDS.md` in **github.com/jasnos/incision**. Every other
   Incision repository carries an identical copy at the same path, so the rules travel with each repository even
   when it is cloned alone. Edit the canonical copy only, then propagate it (§10). A copy that differs from the
   canonical one is a bug.
-- **Standard version:** 3 (2026-12-02). Raise it with every change and add a line to §13.
+- **Standard version:** 4 (2026-12-04). Raise it with every change and add a line to §13.
 
 ---
 
@@ -39,6 +40,7 @@ architectural, organisational and visual foundations wherever that is justified.
 | jasnos/incision | incision.dev | repository root | Studio site only. Canonical home of this document and the shared tools. |
 | jasnos/Veilatch | veilatch.com | `site/` | macOS app + site + licence Worker (`license-worker/`). |
 | jasnos/Veymica | veymica.com | `site/` | macOS app + site. `Resources/web/` is the app's own web panel, not the site. |
+| jasnos/FloaTime (private) | incision.dev/floatime/ | none – the page is `floatime/` in jasnos/incision | macOS app only. Page and DMG are published on incision.dev (`tools/release/publish.py` there); exception recorded in its AGENTS.md. |
 
 ```
 <repo>/
@@ -57,6 +59,8 @@ architectural, organisational and visual foundations wherever that is justified.
     └── site/                         per-project page generators (footer sync, Polish page…)
 ```
 
+- **A product with its own domain uses `site/`; a product without one gets a page on incision.dev** (a folder
+  like `floatime/` plus an entry in `assets/apps.js`) and no `site/`, and records that in its AGENTS.md.
 - **New projects use `site/`.** incision.dev predates the rule and is served from the repository root, which
   makes repository files (`AGENTS.md`, `docs/`, `tools/`) publicly reachable; `_headers` marks them `noindex`.
   Moving it to `site/` needs the Pages build output directory changed in the Cloudflare dashboard *in the same
@@ -301,9 +305,9 @@ current block.
 ## 10. Propagating universal changes
 
 1. Change the canonical copy in `jasnos/incision` (this document, `tools/icons/*`).
-2. With sibling checkouts next to it (`../Veilatch`, `../Veymica`, …), copy and verify:
+2. With sibling checkouts next to it (`../Veilatch`, `../Veymica`, `../FloaTime`, …), copy and verify:
    ```bash
-   tools/standards/sync.sh            # copies the document and tools/icons into ../<sibling>
+   tools/standards/sync.sh            # copies the document (and tools/icons where there is a site/) into ../<sibling>
    tools/standards/sync.sh --check    # only reports copies that differ (exit 1)
    ```
    Without local checkouts, copy the same paths from GitHub; the files are self-contained.
@@ -321,8 +325,9 @@ current block.
 4. `404.html`, `robots.txt`, `sitemap.xml`, `_headers` and `_redirects` with the shared blocks (§3, §7).
 5. Page metadata per §5; OG images 1200×630 via `tools/og/`.
 6. Cloudflare Pages: build output `site`, no build command, custom domains apex + www, build watch paths `site/*`.
-7. Footer: “An Incision product.” linking incision.dev, "More from Incision" with the siblings; add the new product
-   to incision.dev (`assets/apps.js`) and to the siblings' footers.
+7. Footer: “An Incision product.” linking incision.dev, "More from Incision" with the siblings and "All apps" →
+   incision.dev/apps/; add the new product to incision.dev (`assets/apps.js`, which feeds the home page and the
+   catalogue at /apps/) and to the siblings' footers – including products whose page lives on incision.dev.
 8. Run every check in §8, then the manual Safari check.
 
 ## 12. Constraints that always apply
@@ -342,3 +347,7 @@ configuration values.
   no light fringe. Safari observations recorded in §6.
 - **3 – 2026-12-02.** Icons and manifest revalidate on every request (`max-age=0, must-revalidate`): v1's one-day
   `max-age` let Cloudflare's edge serve old unversioned icons after a deploy. Edge-cache rule and purge step in §7.
+- **4 – 2026-12-04.** FloaTime joins: its page and installer live on incision.dev (`floatime/`, catalogue at
+  /apps/), so §2 lists it without a `site/` and allows products without their own domain. `sync.sh` covers it
+  (document only – no `site/`, no `tools/icons/`), accepts worktrees and fails `--check` for a named sibling that
+  is missing. Footers link "All apps" to incision.dev/apps/.

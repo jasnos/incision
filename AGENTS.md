@@ -11,7 +11,8 @@ a push to `main` deploys production.
 - **Never work on one project in isolation.** When you find a problem or make an improvement that could apply to
   other Incision projects, check them and apply it there too (one pull request per repository), unless a
   recorded reason says otherwise. Repositories: github.com/jasnos/incision, github.com/jasnos/Veilatch,
-  github.com/jasnos/Veymica – usually cloned side by side (`../Veilatch`, `../Veymica`).
+  github.com/jasnos/Veymica, github.com/jasnos/FloaTime – usually cloned side by side (`../Veilatch`,
+  `../Veymica`, `../FloaTime`).
 - Standardise mechanisms (naming, layout, tooling, metadata, deployment), not identities: each product keeps
   its own look, features and business rules. No cross-repository dependencies – shared tools are copied.
 - Site changes go through a branch and a pull request (production deploys from `main`).
