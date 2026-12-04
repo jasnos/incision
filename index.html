@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Incision – Precision by design. Privacy by default.</title>
-<meta name="description" content="Incision is an independent software studio by Wojciech Jasnos. We make focused, native Mac apps: Veymica (security &amp; monitoring) and Veilatch (privacy &amp; app protection).">
+<meta name="description" content="Incision is an independent software studio by Wojciech Jasnos. We make focused, native Mac apps: FloaTime (a floating clock), Veilatch (privacy &amp; app protection) and Veymica (security &amp; monitoring).">
 <meta name="author" content="Wojciech Jasnos">
 <meta name="theme-color" content="#0b0c12">
 <meta name="color-scheme" content="dark">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://incision.dev/">
 <meta property="og:title" content="Incision – Precision by design. Privacy by default.">
-<meta property="og:description" content="An independent studio making native Mac apps. The studio behind Veymica and Veilatch.">
+<meta property="og:description" content="An independent studio making native Mac apps. The studio behind FloaTime, Veilatch and Veymica.">
 <meta property="og:image" content="https://incision.dev/assets/og-image.jpg">
 <meta property="og:image:secure_url" content="https://incision.dev/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@wojciechjasnos">
 <meta name="twitter:title" content="Incision – Precision by design. Privacy by default.">
-<meta name="twitter:description" content="An independent studio making native Mac apps. The studio behind Veymica and Veilatch.">
+<meta name="twitter:description" content="An independent studio making native Mac apps. The studio behind FloaTime, Veilatch and Veymica.">
 <meta name="twitter:image" content="https://incision.dev/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="Incision – Precision by design. Privacy by default. Native Mac apps: Veymica and Veilatch.">
 <link rel="stylesheet" href="assets/style.css">
@@ -51,6 +51,7 @@
   "founder": { "@type": "Person", "name": "Wojciech Jasnos", "jobTitle": "Founder & developer", "image": "https://incision.dev/assets/wojciech-jasnos.jpg", "url": "https://incision.dev/#founder",
     "sameAs": ["https://www.linkedin.com/in/wojciechjasnos/", "https://x.com/wojciechjasnos", "https://www.facebook.com/wjasnos"] },
   "brand": [
+    { "@type": "Brand", "name": "FloaTime", "url": "https://incision.dev/floatime/" },
     { "@type": "Brand", "name": "Veymica", "url": "https://veymica.com/" },
     { "@type": "Brand", "name": "Veilatch", "url": "https://veilatch.com/" }
   ]
@@ -65,7 +66,7 @@
   <div class="wrap">
     <a class="wordmark" href="#top" aria-label="Incision – home">incision<i>.</i></a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#apps" data-i18n="nav.apps">Apps</a>
+      <a class="nav-apps" href="/apps/" data-i18n="nav.apps">Apps</a>
       <a href="#studio" data-i18n="nav.studio">Studio</a>
       <a href="#founder" data-i18n="nav.founder">Founder</a>
     </nav>
@@ -115,10 +116,15 @@
       <!-- Cards are rendered from assets/apps.js -->
       <div class="apps" id="app-grid"></div>
 
+      <p class="apps-all"><a class="link-arrow" href="/apps/"><span data-i18n="apps.allLink">Browse all apps</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a></p>
+
       <noscript>
         <ul class="apps-fallback">
-          <li><a href="https://veymica.com/">Veymica – Security &amp; Monitoring</a></li>
+          <li><a href="/floatime/">FloaTime – a free floating clock for Mac</a></li>
           <li><a href="https://veilatch.com/">Veilatch – Privacy &amp; App Protection</a></li>
+          <li><a href="https://veymica.com/">Veymica – Security &amp; Monitoring</a></li>
         </ul>
       </noscript>
     </div>
@@ -195,8 +201,10 @@
       <nav class="footer-col" aria-label="Apps">
         <p class="footer-h" data-i18n="footer.apps">Apps</p>
         <ul id="footer-apps">
-          <li><a href="https://veymica.com/">Veymica</a></li>
+          <li><a href="/floatime/">FloaTime</a></li>
           <li><a href="https://veilatch.com/">Veilatch</a></li>
+          <li><a href="https://veymica.com/">Veymica</a></li>
+          <li><a href="/apps/" data-i18n="footer.allApps">All apps</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-label="Studio">
@@ -224,6 +232,7 @@
 </footer>
 
 <script src="assets/apps.js"></script>
+<script src="assets/releases.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

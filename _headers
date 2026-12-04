@@ -31,3 +31,10 @@
   X-Robots-Tag: noindex
 /AGENTS.md
   X-Robots-Tag: noindex
+
+# App downloads (tools/release/publish.py): versioned file names, so a new release is a new URL; the stable
+# name (/floatime/download/FloaTime.dmg) is a 302 in _redirects. Pages' default revalidation is kept on purpose:
+# a long max-age here would also cache that redirect at the edge and keep pointing at the old version.
+/floatime/download/*
+  Content-Type: application/x-apple-diskimage
+  X-Robots-Tag: noindex

@@ -4,14 +4,25 @@
    TO ADD A NEW APP:
      1. Put its icon in assets/apps/<id>.svg (or .png, square, min. 128 px).
      2. Copy one of the objects in INCISION_APPS below and edit the fields.
-     3. Save. The card appears on the page automatically – no HTML changes.
-   The order of the array is the order on the page.
+     3. Save. The app appears automatically on the home page (#apps), in the catalogue (/apps/), in the
+        footers and in "More apps by Incision" on product pages – no HTML changes.
+   The order of the array is the order everywhere.
+
+   url:     the product page – its own domain ("https://veilatch.com/") or a page on this site
+            ("/floatime/", a folder with index.html; copy floatime/ as the template).
+   domain:  the address shown on the cards.
+   summary: one concrete sentence for the catalogue: what the app is for.
+   cta:     the catalogue button – say what the visitor will find after the click.
+   price:   short note next to the platform ("Free", "14-day free trial").
+   release: optional; the id of the app's record in assets/releases.js (version, macOS, download),
+            written by tools/release/publish.py. Pages show it through data-release elements.
 
    preview: optional. Draws the mock-up at the top of the card: a window with a
             heading, an optional badge and up to three rows, plus a floating
             popup of type "alert" (notification) or "lock" (lock prompt).
             Row icons: lock, usb, monitor, photo, note, chat, camera, folder,
             fingerprint. Leave "preview" out and the card shows no mock-up.
+            type "clock" instead draws a document window with the app's floating clock (image).
 
    status:  "soon"      → "Coming soon"
             "beta"      → "Public beta"
@@ -21,13 +32,56 @@
 
 window.INCISION_APPS = [
   {
+    id: "floatime",
+    name: "FloaTime",
+    url: "/floatime/",
+    domain: "incision.dev/floatime",
+    icon: "/assets/apps/floatime.png",
+    platform: "macOS",
+    status: "available",
+    release: "floatime",
+    category: {
+      en: "Time & Focus",
+      pl: "Czas i skupienie"
+    },
+    tagline: {
+      en: "A small clock above your windows – and the time left until you finish.",
+      pl: "Mały zegar nad oknami – i czas, który został do końca."
+    },
+    summary: {
+      en: "A clock that floats above your windows and counts down to the time you need to finish.",
+      pl: "Zegar, który unosi się nad oknami i odlicza czas do godziny, o której chcesz skończyć."
+    },
+    description: {
+      en: "FloaTime puts a small clock anywhere on your screen, lets clicks pass straight through it and shows how many minutes are left until a meeting or task ends.",
+      pl: "FloaTime stawia mały zegar w dowolnym miejscu ekranu, przepuszcza kliknięcia do okien pod nim i pokazuje, ile minut zostało do końca spotkania lub zadania."
+    },
+    highlights: {
+      en: ["Four clock faces", "Click-through lock", "Finish at…", "Free, no account"],
+      pl: ["Cztery tarcze", "Kliknięcia przez zegar", "Zakończ o…", "Bezpłatny, bez konta"]
+    },
+    cta: { en: "See FloaTime", pl: "Poznaj FloaTime" },
+    price: { en: "Free", pl: "Bezpłatna" },
+    preview: {
+      type: "clock",
+      image: "/floatime/assets/demo-clock.png",
+      heading: { en: "Meeting notes", pl: "Notatki ze spotkania" }
+    }
+  },
+  {
     id: "veilatch",
     name: "Veilatch",
     url: "https://veilatch.com/",
     domain: "veilatch.com",
-    icon: "assets/apps/veilatch.svg",
+    icon: "/assets/apps/veilatch.svg",
     platform: "macOS",
     status: "available",
+    cta: { en: "Visit veilatch.com", pl: "Przejdź na veilatch.com" },
+    price: { en: "14-day free trial", pl: "14 dni za darmo" },
+    summary: {
+      en: "Locks the Mac apps you choose behind your password, Touch ID or Apple Watch, and keeps private files in encrypted vaults.",
+      pl: "Blokuje wybrane aplikacje na Macu hasłem, Touch ID lub Apple Watch, a prywatne pliki trzyma w szyfrowanych sejfach."
+    },
     category: {
       en: "Privacy & App Protection",
       pl: "Prywatność i ochrona aplikacji"
@@ -64,9 +118,15 @@ window.INCISION_APPS = [
     name: "Veymica",
     url: "https://veymica.com/",
     domain: "veymica.com",
-    icon: "assets/apps/veymica.svg",
+    icon: "/assets/apps/veymica.svg",
     platform: "macOS",
     status: "soon",
+    cta: { en: "Get notified at veymica.com", pl: "Zapisz się na veymica.com" },
+    price: { en: "Coming soon", pl: "Już wkrótce" },
+    summary: {
+      en: "Watches your Mac's camera, login screen, USB ports and remote access, and alerts your iPhone when someone tries to get in.",
+      pl: "Pilnuje kamery, ekranu logowania, portów USB i zdalnego dostępu do Maca i powiadamia Twój iPhone, gdy ktoś próbuje się dostać."
+    },
     category: {
       en: "Security & Monitoring",
       pl: "Bezpieczeństwo i monitoring"

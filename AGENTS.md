@@ -21,15 +21,28 @@ a push to `main` deploys production.
 ## This repository
 
 ```
-index.html          the page (English; Polish copy is switched in place by assets/site.js, ?lang=pl)
+index.html          the home page (English; Polish copy is switched in place by assets/site.js, ?lang=pl)
+apps/index.html     the catalogue of every Incision app (/apps/)
+floatime/           FloaTime's product page (/floatime/): index.html, floatime.css, floatime.js (its EN/PL copy
+                    and demo), assets/ (images drawn by tools/floatime/render.sh), download/ (the published DMG)
 404.html            required – without it Cloudflare Pages answers unknown paths with the home page and 200
-assets/site.js      page behaviour and the EN/PL copy (I18N)
-assets/apps.js      app cards and studio details – add a new product here (see the comment at its top)
-assets/apps/*.svg   app marks for the cards
+assets/site.js      behaviour of every page and the shared EN/PL copy (I18N; pages add theirs in INCISION_PAGE_I18N)
+assets/apps.js      app data – home cards, catalogue, footers, "More apps" all come from it (see its top comment)
+assets/releases.js  published app versions – written by tools/release/publish.py, never by hand
+assets/apps/*       app icons for the cards
 favicon.svg         source of every web icon; the rest is generated (see below)
 site.webmanifest, robots.txt, sitemap.xml, _headers, _redirects
 docs/  tools/       standards and shared tools (publicly reachable, marked noindex – never put secrets here)
 ```
+
+- **New app:** an entry in `assets/apps.js`. An app with its own domain needs nothing else; an app hosted here
+  gets a folder like `floatime/` (copy it), an entry in `sitemap.xml`, then `web_icons.py sync`.
+- **New app release hosted here** (FloaTime): build and notarize it in the app repository
+  (`NOTARY_PROFILE=… ./build.sh release`), then `python3 -I tools/release/publish.py floatime <dmg>` – it checks
+  the signature, notarization and Gatekeeper, copies the DMG to `floatime/download/`, points the stable
+  `/floatime/download/FloaTime.dmg` at it and updates version, requirements, size and checksum everywhere.
+  Update the release notes on the page, `tools/floatime/render.sh` if the dials changed, and open a pull request.
+  `publish.py check` runs with the other checks before every commit.
 
 - Web icons: edit only `favicon.svg`, then `python3 -I tools/icons/web_icons.py build`. Never edit the
   `<!-- web-icons -->` block or the manifest icons by hand. `web_icons.py check` before committing a site change;

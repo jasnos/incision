@@ -5,3 +5,6 @@
 /android-chrome-192x192.png /icon-192x192.png 301
 /android-chrome-512x512.png /icon-512x512.png 301
 # --- end of web icons ---
+
+# Written by tools/release/publish.py – /floatime/download/FloaTime.dmg is the newest FloaTime download.
+/floatime/download/FloaTime.dmg /floatime/download/FloaTime-1.0.dmg 302

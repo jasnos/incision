@@ -71,7 +71,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lang button { padding: 4px 10px; border-radius: 999px; color: var(--muted); line-height: 1.5; }
 .lang button:hover { color: var(--text); }
 .lang button[aria-pressed="true"] { background: var(--panel2); color: var(--text); }
-@media (max-width: 760px) { .nav-links { display: none; } .nav-right { margin-left: auto; } }
+.nav-links a[aria-current="page"] { color: var(--text); }
+/* Phones: the section links give way, Apps stays (it leads to the catalogue). */
+@media (max-width: 760px) { .nav .wrap { gap: 16px; } .nav-links { gap: 0; } .nav-links a:not(.nav-apps) { display: none; } }
 @media (max-width: 420px) { .nav .btn-sm { display: none; } }
 
 /* ---------- Buttons ---------- */
@@ -242,6 +244,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .status { order: -2; margin: 0 0 6px; }
 }
 
+/* Three cards in a row leave no room beside the name: the status pill goes on its own line above. */
+@media (min-width: 761px) {
+  .apps.cols-3 .app-head { flex-wrap: wrap; }
+  .apps.cols-3 .app-head::before { content: ""; order: -1; flex-basis: 100%; height: 0; }
+  .apps.cols-3 .status { order: -2; margin: 0 0 6px; }
+}
+
 /* "What's next" slot – always the last tile, spans the row. */
 .app-next {
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 22px 28px;
@@ -258,6 +267,84 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .apps-fallback { display: grid; gap: 12px; font-size: 18px; font-weight: 600; }
 .apps-fallback a { color: var(--accent-hi); }
+
+/* "Browse all apps" under the home-page cards. */
+.apps-all { margin-top: 28px; text-align: center; }
+
+/* FloaTime card thumbnail: a document window with the app's real clock floating over it. */
+.app-thumb-clock {
+  background:
+    radial-gradient(70% 90% at 85% 0%, rgba(64, 219, 204, .26), transparent 70%),
+    radial-gradient(60% 80% at 0% 100%, rgba(124, 107, 255, .35), transparent 70%),
+    linear-gradient(135deg, #171a36, #1d2450);
+}
+.tw-doc { background: #f4f4f6; border-color: rgba(255, 255, 255, .25); }
+.tw-doc .tw-bar { background: #e4e4e9; border-bottom-color: rgba(0, 0, 0, .08); }
+.tw-doc .tw-bar b { color: #4a4c5a; }
+.tw-doc .tw-body { padding: 18px 18px 0; }
+.tw-line { display: block; height: 7px; margin-bottom: 11px; border-radius: 4px; background: #d5d6de; }
+.tw-line:nth-child(1) { width: 46%; height: 10px; background: #b9bbc8; margin-bottom: 16px; }
+.tw-line:nth-child(3) { width: 88%; } .tw-line:nth-child(4) { width: 72%; } .tw-line:nth-child(6) { width: 80%; } .tw-line:nth-child(7) { width: 54%; }
+.tw-clock {
+  position: absolute; right: 9%; top: 92px; width: 132px; transform: rotate(3deg);
+  border-radius: 999px; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .35));
+}
+.tw-clock::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: rgba(30, 30, 36, .5); -webkit-backdrop-filter: blur(8px) saturate(1.4); backdrop-filter: blur(8px) saturate(1.4);
+}
+.tw-clock img { position: relative; width: 100%; height: auto; }
+
+/* ---------- Sub-pages: page head, catalogue ---------- */
+.page-head { position: relative; padding: 72px 0 48px; isolation: isolate; overflow: hidden; }
+.page-head::before {
+  content: ""; position: absolute; inset: -64px 0 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 70% at 85% 0%, rgba(124, 107, 255, .2), transparent 70%);
+}
+.page-head h1 { margin-top: 14px; font-size: clamp(36px, 5.6vw, 64px); font-weight: 750; letter-spacing: -.035em; }
+.page-head p.lede-sm { margin-top: 16px; max-width: 600px; font-size: 19px; color: var(--muted); }
+@media (max-width: 760px) { .page-head { padding: 48px 0 32px; } }
+
+.catalog { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.catalog.cols-1 { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+.catalog.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 980px) { .catalog, .catalog.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .catalog, .catalog.cols-2 { grid-template-columns: minmax(0, 1fr); } }
+.cat {
+  position: relative; display: flex; flex-direction: column; padding: 26px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(27, 30, 45, .65), rgba(20, 22, 34, .65));
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.cat::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(380px circle at var(--mx, 80%) var(--my, 0%), rgba(124, 107, 255, .14), transparent 65%);
+}
+.cat:hover { border-color: rgba(124, 107, 255, .55); transform: translateY(-3px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8); }
+.cat:hover::before { opacity: 1; }
+.cat:focus-within { border-color: rgba(124, 107, 255, .7); }
+.cat > * { position: relative; }
+.cat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cat-icon { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 10px 24px -10px rgba(124, 107, 255, .6), 0 0 0 1px rgba(255, 255, 255, .06); }
+.cat .status, .cat .status[data-status] { order: 0; margin: 0; }
+.cat-name { margin-top: 20px; font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.cat-cat { margin-top: 2px; font-size: 14.5px; color: var(--muted); }
+.cat-sum { margin-top: 14px; font-size: 16.5px; line-height: 1.5; color: #c9cbdb; }
+.cat-note { margin-top: 16px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.cat-cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px;
+  font-weight: 650; font-size: 15.5px; color: var(--accent-hi);
+}
+.cat-cta svg { width: 17px; height: 17px; transition: transform .2s; }
+/* The whole card is the link's target (one link per card, its text says where it goes). */
+.cat > .cat-cta { position: static; }
+.cat-cta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cat:hover .cat-cta svg { transform: translateX(3px); }
+.cat-cta:focus-visible { outline: none; }
+.cat:has(.cat-cta:focus-visible) { outline: 2px solid var(--accent-hi); outline-offset: 3px; }
+.catalog-next { margin-top: 20px; }
+.section-flush { padding-top: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Principles ---------- */
 .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }

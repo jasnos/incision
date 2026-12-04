@@ -3,4 +3,10 @@
   <url>
     <loc>https://incision.dev/</loc>
   </url>
+  <url>
+    <loc>https://incision.dev/apps/</loc>
+  </url>
+  <url>
+    <loc>https://incision.dev/floatime/</loc>
+  </url>
 </urlset>
