@@ -148,6 +148,33 @@ do {
     let (rep, _) = transparent(model(.glass, at: date(14, 18), scale: 1.6))
     save(rep, "demo-clock.png")
 }
+// The demo's own faces at 09:18, transparent – no leading "1" in the hour, whose seven-segment digit lights only
+// its right-hand segments and would make the Segment face look off-centre. floatime.js scales them to the size it
+// shows (Glass at 1.35, Analog at 1.05, Segment from about 0.87 to 1.3, at most 1.08 px per point), so they are
+// drawn a little above the largest one; it needs each face's size and corner radius (FACES there), printed here.
+// The last frames fade Segment's background out (Opacity › Background), cross-fading to the "-clear" image …
+for (style, scale) in [(ClockStyle.glass, 1.6), (.analog, 1.2), (.segment, 1.6)] {
+    let (rep, l) = transparent(model(style, at: date(9, 18), scale: CGFloat(scale)))
+    save(rep, "demo-clock-\(style.rawValue).png")
+    print("    \(style.rawValue) at \(scale): \(l.size.width)×\(l.size.height) pt, corner radius \(l.cornerRadius) pt")
+}
+// … then switches to Dark Glyphs (Appearance), which keep the bare digits readable over the white document.
+for tone in [Tone.light, .dark] {
+    var m = model(.segment, at: date(9, 18), scale: 1.6)
+    m.appearance.backgroundOpacity = 0
+    m.appearance.tone = tone
+    save(transparent(m).0, tone == .light ? "demo-clock-segment-clear.png" : "demo-clock-segment-dark.png")
+}
+
+// 4. Alarm at a time: Segment at 09:18 with the alarm line for 10:00, in both languages.
+let alarm = ActiveEvent.alarm(at: date(10, 0), now: date(9, 0))
+for lang in ["en", "pl"] {
+    Lang.isPolish = lang == "pl"
+    let m = model(.segment, at: date(9, 18), event: alarm, scale: 1.6)
+    save(tile(CGSize(width: 360, height: 200), m, wallpaperOrigin: CGPoint(x: 120, y: 0),
+              wallpaperSize: CGSize(width: 900, height: 200)), "alarm-clock-\(lang).jpg", jpeg: true)
+}
+Lang.isPolish = false
 
 // MARK: App icon, cropped to its tile (the macOS icon has a transparent surround on Apple's grid)
 
