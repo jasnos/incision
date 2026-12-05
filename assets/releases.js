@@ -5,19 +5,19 @@ window.INCISION_RELEASES = {
     "app": "floatime",
     "name": "FloaTime",
     "bundleId": "com.floatime.app",
-    "version": "1.0",
-    "build": "7",
-    "date": "2026-12-04",
+    "version": "1.1",
+    "build": "9",
+    "date": "2026-12-05",
     "minimumSystemVersion": "13.0",
     "architectures": [
       "arm64",
       "x86_64"
     ],
     "format": "dmg",
-    "file": "FloaTime-1.0.dmg",
-    "size": 1743554,
-    "sha256": "a4782427375454efc56d831d5e5ca587c975f1f3b49865368c7426ff436bca93",
-    "url": "/floatime/download/FloaTime-1.0.dmg",
+    "file": "FloaTime-1.1.dmg",
+    "size": 2474848,
+    "sha256": "13333ff082eb3d44f7f9001dadd25cb1384fb06762cae66985d4ab68de0b6dca",
+    "url": "/floatime/download/FloaTime-1.1.dmg",
     "latestUrl": "/floatime/download/FloaTime.dmg"
   }
 };

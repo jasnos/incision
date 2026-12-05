@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Renders the FloaTime page images (floatime/assets/*, assets/apps/floatime.png) with FloaTime's own dial code.
+# Renders the FloaTime page images (floatime/assets/*, assets/apps/floatime.png) with FloaTime's own dial code
+# and its own time editor view.
 #
 #   tools/floatime/render.sh [path/to/FloaTime]     default: ../FloaTime (the app repository, checked out side by side)
 #
-# Check out the tag of the published release first (e.g. git -C ../FloaTime checkout v1.0) so the page shows
+# Check out the tag of the published release first (e.g. git -C ../FloaTime checkout v1.1) so the page shows
 # what the download contains. A development-time tool only: the site itself has no dependency on the app
 # repository, and the images are committed.
 set -euo pipefail
@@ -25,3 +26,14 @@ mkdir -p "$WORK/iconset"
 xcrun swift "$APP/Resources/make_icon.swift" "$WORK/iconset" >/dev/null
 ICON="$WORK/iconset/icon_512x512@2x.png"
 "$WORK/render" "$ROOT/floatime/assets" "$ICON" "$ROOT/assets/apps"
+
+# The time editor (Alarm at a time): the app's own SwiftUI view, so it needs every app source but main.swift.
+mkdir -p "$WORK/editor"
+for f in "$APP"/Sources/FloaTimeKit/*.swift "$APP"/Sources/FloaTime/*.swift; do
+  [ "$(basename "$f")" = main.swift ] && continue
+  sed '/^import FloaTimeKit$/d' "$f" > "$WORK/editor/$(basename "$f")"
+done
+cp "$ROOT/tools/floatime/render-editor.swift" "$WORK/editor/main.swift"
+echo "▸ Time editor (FloaTime's EventEditorView)"
+swiftc -O -module-name FloaTimeEditorRender -o "$WORK/render-editor" "$WORK"/editor/*.swift
+"$WORK/render-editor" "$ROOT/floatime/assets"

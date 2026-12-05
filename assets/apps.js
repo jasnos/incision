@@ -49,16 +49,16 @@ window.INCISION_APPS = [
       pl: "Mały zegar nad oknami – i czas, który został do końca."
     },
     summary: {
-      en: "A clock that floats above your windows and counts down to the time you need to finish.",
-      pl: "Zegar, który unosi się nad oknami i odlicza czas do godziny, o której chcesz skończyć."
+      en: "A clock that floats above your windows, rings at the time you choose and counts down to the time you need to finish.",
+      pl: "Zegar, który unosi się nad oknami, dzwoni o wybranej godzinie i odlicza czas do godziny, o której chcesz skończyć."
     },
     description: {
-      en: "FloaTime puts a small clock anywhere on your screen, lets clicks pass straight through it and shows how many minutes are left until a meeting or task ends.",
-      pl: "FloaTime stawia mały zegar w dowolnym miejscu ekranu, przepuszcza kliknięcia do okien pod nim i pokazuje, ile minut zostało do końca spotkania lub zadania."
+      en: "FloaTime puts a small clock anywhere on your screen, lets clicks pass straight through it, rings an alarm at the time you choose and shows how many minutes are left until a meeting or task ends.",
+      pl: "FloaTime stawia mały zegar w dowolnym miejscu ekranu, przepuszcza kliknięcia do okien pod nim, dzwoni o wybranej godzinie i pokazuje, ile minut zostało do końca spotkania lub zadania."
     },
     highlights: {
-      en: ["Four clock faces", "Click-through lock", "Finish at…", "Free, no account"],
-      pl: ["Cztery tarcze", "Kliknięcia przez zegar", "Zakończ o…", "Bezpłatny, bez konta"]
+      en: ["Four clock faces", "Click-through lock", "Alarm & Finish at…", "Free, no account"],
+      pl: ["Cztery tarcze", "Kliknięcia przez zegar", "Alarm i Zakończ o…", "Bezpłatny, bez konta"]
     },
     cta: { en: "See FloaTime", pl: "Poznaj FloaTime" },
     price: { en: "Free", pl: "Bezpłatna" },

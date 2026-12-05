@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FloaTime – a free floating clock for Mac, by Incision</title>
-<meta name="description" content="FloaTime is a free floating clock for Mac: four clock faces, a click-through lock and a countdown to the time you need to finish. No account, works offline. For macOS 13 Ventura or later.">
+<meta name="description" content="FloaTime is a free floating clock for Mac: four clock faces, a click-through lock, an alarm at the time you choose, timers and a countdown to the time you need to finish. No account, works offline. For macOS 13 Ventura or later.">
 <meta name="author" content="Wojciech Jasnos">
 <link rel="canonical" href="https://incision.dev/floatime/">
 <meta name="theme-color" content="#0b0c12">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://incision.dev/floatime/">
 <meta property="og:title" content="FloaTime – a free floating clock for Mac">
-<meta property="og:description" content="A small clock above your windows: four faces, click-through, and the time left until you finish. Free, by Incision.">
+<meta property="og:description" content="A small clock above your windows: four faces, click-through, an alarm at any time you choose and the time left until you finish. Free, by Incision.">
 <meta property="og:image" content="https://incision.dev/floatime/assets/og-image.jpg">
 <meta property="og:image:secure_url" content="https://incision.dev/floatime/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@wojciechjasnos">
 <meta name="twitter:title" content="FloaTime – a free floating clock for Mac">
-<meta name="twitter:description" content="A small clock above your windows: four faces, click-through, and the time left until you finish. Free, by Incision.">
+<meta name="twitter:description" content="A small clock above your windows: four faces, click-through, an alarm at any time you choose and the time left until you finish. Free, by Incision.">
 <meta name="twitter:image" content="https://incision.dev/floatime/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="FloaTime by Incision – a free floating clock for Mac. A glass clock shows 14:18 and 12 min left.">
 <link rel="stylesheet" href="/assets/style.css">
@@ -47,11 +47,11 @@
   "applicationCategory": "UtilitiesApplication",
   "image": "https://incision.dev/floatime/assets/icon.png",
   "screenshot": "https://incision.dev/floatime/assets/og-image.jpg",
-  "softwareVersion": "1.0",
+  "softwareVersion": "1.1",
   "operatingSystem": "macOS 13 or later",
-  "downloadUrl": "https://incision.dev/floatime/download/FloaTime-1.0.dmg",
-  "fileSize": "1.7 MB",
-  "datePublished": "2026-12-04",
+  "downloadUrl": "https://incision.dev/floatime/download/FloaTime-1.1.dmg",
+  "fileSize": "2.5 MB",
+  "datePublished": "2026-12-05",
   "inLanguage": ["en", "pl"],
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -92,19 +92,19 @@
       <h1 class="ft-name">FloaTime</h1>
       <p class="ft-by" data-i18n="ft.by">by Incision</p>
       <p class="ft-lede" data-i18n="ft.lede">A free floating clock for Mac</p>
-      <p class="ft-sub" data-i18n="ft.sub">A small clock that stays above your windows, lets your clicks pass straight through it and shows how much time is left until you finish.</p>
+      <p class="ft-sub" data-i18n="ft.sub">A small clock that stays above your windows, lets your clicks pass straight through it, rings an alarm at the time you choose and shows how much time is left until you finish.</p>
       <div class="ft-cta">
-        <a class="btn btn-aqua btn-lg" href="/floatime/download/FloaTime-1.0.dmg" data-release-href>
+        <a class="btn btn-aqua btn-lg" href="/floatime/download/FloaTime-1.1.dmg" data-release-href>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           <span data-i18n="ft.download">Download for Mac</span>
         </a>
         <p class="ft-meta">
-          <span><span data-i18n="rel.version">Version</span> <span data-release="version">1.0</span></span>
+          <span><span data-i18n="rel.version">Version</span> <span data-release="version">1.1</span></span>
           <span><span data-i18n="rel.macos">macOS</span> <span data-release="min-macos">13</span> <span data-release="min-macos-name">Ventura</span> <span data-i18n="rel.orLater">or later</span></span>
           <span data-i18n="release.arch.universal">Apple silicon and Intel</span>
         </p>
         <p class="ft-meta ft-meta-2">
-          <span><span data-i18n="ft.free">Free · disk image</span> · <span data-release="size">1.7 MB</span></span>
+          <span><span data-i18n="ft.free">Free · disk image</span> · <span data-release="size">2.5 MB</span></span>
           <a href="#release-notes" data-i18n="ft.notesLink">Release notes</a>
         </p>
       </div>
@@ -115,57 +115,135 @@
   <section class="ft-demo-section" aria-labelledby="demo-title">
     <div class="wrap">
       <div class="demo-wrap" id="demo">
-        <div class="demo" role="img" aria-label="Animation: the FloaTime clock is dragged over a document, its position is locked from its menu, and text under the clock is then selected." data-i18n-attr="aria-label:demo.alt">
+        <div class="demo" role="img" aria-label="Animation: the FloaTime clock is dragged over a document, switched in its menu from the Glass face to Analog and then to Segment, made larger by its corner, and locked from its menu; text under the clock is then selected, and from the menu bar the clock's background is faded out and its glyphs switched to dark, leaving bare dark digits over the text." data-i18n-attr="aria-label:demo.alt">
           <div class="demo-screen" aria-hidden="true">
             <div class="demo-menubar">
               <b data-i18n="demo.app">Editor</b><span data-i18n="demo.m1">File</span><span data-i18n="demo.m2">Edit</span><span data-i18n="demo.m3">Format</span>
-              <span class="demo-mb-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h3"/></svg>14:18</span>
+              <span class="demo-mb-right"><i class="demo-status" id="demo-status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 12h3"/></svg></i>9:18</span>
             </div>
             <div class="demo-window">
               <div class="demo-titlebar"><i></i><i></i><i></i><b data-i18n="demo.file">Launch plan.txt</b></div>
               <div class="demo-doc">
                 <p class="demo-h" data-i18n="demo.h">Launch plan – Friday</p>
                 <p data-i18n="demo.p1">Final check of the release build, the download page and the notes for the team. Everything else waits until Monday.</p>
-                <p><span data-i18n="demo.p2a">Agenda for the call:</span> <span class="demo-target" id="demo-target"><span data-i18n="demo.target">ship the release notes by 14:30</span></span><span data-i18n="demo.p2b">, then answer the open questions from support and agree on the next steps.</span></p>
+                <p><span data-i18n="demo.p2a">Agenda for the call:</span> <span class="demo-target" id="demo-target"><span data-i18n="demo.target">ship the release notes by 9:30</span></span><span data-i18n="demo.p2b">, then answer the open questions from support and agree on the next steps.</span></p>
                 <p data-i18n="demo.p3">Owner of each item writes one line in this file before the end of the day.</p>
                 <p class="demo-dim" data-i18n="demo.p4">Links, files and contacts are in the shared folder.</p>
               </div>
             </div>
-            <div class="demo-clock"><img src="/floatime/assets/demo-clock.png" alt="" width="164" height="70"></div>
+            <div class="demo-clock" id="demo-clock" data-face="glass">
+              <img class="face-glass" src="/floatime/assets/demo-clock-glass.png" alt="" width="164" height="70">
+              <img class="face-analog" src="/floatime/assets/demo-clock-analog.png" alt="" width="127" height="127">
+              <img class="face-clear" src="/floatime/assets/demo-clock-segment-clear.png" alt="" width="192" height="84">
+              <img class="face-dark" src="/floatime/assets/demo-clock-segment-dark.png" alt="" width="192" height="84">
+              <img class="face-segment" src="/floatime/assets/demo-clock-segment.png" alt="" width="192" height="84">
+              <svg class="demo-handle h-tl" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="rgba(15,16,32,.85)" stroke="#40dbcc"/><path d="M7.1 12 12 7.1M11 12 12 11" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <svg class="demo-handle h-tr" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="rgba(15,16,32,.85)" stroke="#40dbcc"/><path d="M7.1 12 12 7.1M11 12 12 11" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <svg class="demo-handle h-bl" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="rgba(15,16,32,.85)" stroke="#40dbcc"/><path d="M7.1 12 12 7.1M11 12 12 11" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <svg class="demo-handle h-br" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" fill="rgba(15,16,32,.85)" stroke="#40dbcc"/><path d="M7.1 12 12 7.1M11 12 12 11" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
             <div class="demo-menu" id="demo-menu">
-              <span data-i18n="menu.appearance">Appearance</span>
-              <span data-i18n="menu.opacity">Opacity</span>
-              <span data-i18n="menu.timer">Alarm &amp; Timer</span>
+              <span class="has-sub" data-i18n="menu.appearance">Appearance</span>
+              <span class="has-sub" data-i18n="menu.opacity">Opacity</span>
+              <span class="has-sub" data-i18n="menu.timer">Alarm &amp; Timer</span>
               <span data-i18n="menu.finish">Finish at…</span>
               <hr>
-              <span class="demo-lock" id="demo-lock" data-i18n="menu.lock">Lock Position (Click-Through)</span>
+              <span data-i18n="menu.lock">Lock Position (Click-Through)</span>
               <span data-i18n="menu.hide">Hide Clock</span>
               <hr>
               <span data-i18n="menu.settings">Settings…</span>
+            </div>
+            <div class="demo-menu demo-sub" id="demo-sub">
+              <span data-face="minimal">Minimal</span>
+              <span data-face="glass">Glass</span>
+              <span data-face="analog" data-i18n="menu.analog">Analog</span>
+              <span data-face="segment" data-i18n="menu.segment">Segment</span>
+              <hr>
+              <span data-i18n="menu.seconds">Show Seconds</span>
+              <span class="demo-hand" data-i18n="menu.hand">Second Hand</span>
+              <span data-tone="light" data-i18n="menu.light">Light Glyphs</span>
+              <span data-tone="dark" data-i18n="menu.dark">Dark Glyphs</span>
+              <hr>
+              <span data-i18n="menu.larger">Larger</span>
+              <span data-i18n="menu.smaller">Smaller</span>
+              <span data-i18n="menu.defaultSize">Default Size</span>
+            </div>
+            <div class="demo-menu demo-checks" id="demo-mbmenu">
+              <span data-i18n="menu.hide">Hide Clock</span>
+              <span data-key="menu.edit"><em data-i18n="menu.edit">Edit Clock</em><kbd>⌃⌥⌘F</kbd></span>
+              <span class="is-checked" data-i18n="menu.lock">Lock Position (Click-Through)</span>
+              <span data-i18n="menu.restore">Restore Position</span>
+              <hr>
+              <span class="has-sub" data-i18n="menu.appearance">Appearance</span>
+              <span class="has-sub" data-i18n="menu.opacity">Opacity</span>
+              <span class="has-sub" data-i18n="menu.timer">Alarm &amp; Timer</span>
+              <span data-i18n="menu.finish">Finish at…</span>
+              <hr>
+              <span data-key="menu.settings"><em data-i18n="menu.settings">Settings…</em><kbd>⌘,</kbd></span>
+              <span data-i18n="menu.about">About FloaTime</span>
+              <hr>
+              <span data-key="menu.quit"><em data-i18n="menu.quit">Quit FloaTime</em><kbd>⌘Q</kbd></span>
+            </div>
+            <div class="demo-menu demo-checks demo-opacity" id="demo-opacity">
+              <div class="demo-slider"><p><b data-i18n="menu.digits">Digits</b><small>100 %</small></p><i class="ds-track"><i class="ds-fill"></i><i class="ds-knob"></i></i></div>
+              <div class="demo-slider" id="demo-bg"><p><b data-i18n="menu.background">Background</b><small>92 %</small></p><i class="ds-track"><i class="ds-fill"></i><i class="ds-knob"></i></i></div>
+              <hr>
+              <span class="is-checked" data-i18n="menu.d100">Digits 100 %</span>
+              <span data-i18n="menu.d75">Digits 75 %</span>
+              <span data-i18n="menu.d50">Digits 50 %</span>
+              <span data-i18n="menu.d25">Digits 25 %</span>
+              <hr>
+              <span data-i18n="menu.resetSegment">Reset Segment to Defaults</span>
             </div>
             <svg class="demo-cursor" viewBox="0 0 16 24" aria-hidden="true"><path d="M1.5 1.5v18.2l4.6-4.4 3 7 3.2-1.4-3-6.8h6.3z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
           </div>
         </div>
         <div class="demo-side">
           <p class="kicker ft-kicker" data-i18n="demo.kicker">See it work</p>
-          <h2 id="demo-title" data-i18n="demo.h2">Put it anywhere. Then work right through it.</h2>
+          <h2 id="demo-title" data-i18n="demo.h2">Make it yours. Then work right through it.</h2>
           <ol class="demo-steps">
             <li><b data-i18n="demo.s1t">Drag it over your work</b><span data-i18n="demo.s1">It snaps to edges and corners and never takes focus from the app you're typing in.</span></li>
-            <li><b data-i18n="demo.s2t">Lock its position</b><span data-i18n="demo.s2">Lock Position (Click-Through) in the clock's menu. Edit Clock in the menu bar, or ⌃⌥⌘F, brings it back.</span></li>
-            <li><b data-i18n="demo.s3t">Select text right under it</b><span data-i18n="demo.s3">Clicks, text selection and drag and drop go to the window underneath.</span></li>
+            <li><b data-i18n="demo.s2t">Pick a face</b><span data-i18n="demo.s2">Minimal, Glass, Analog or Segment, under Appearance in the clock's menu.</span></li>
+            <li><b data-i18n="demo.s3t">Resize it from any corner</b><span data-i18n="demo.s3">Drag one of the four handles; the opposite corner stays put. Each face remembers its own size.</span></li>
+            <li><b data-i18n="demo.s4t">Lock its position</b><span data-i18n="demo.s4">Lock Position (Click-Through) in the clock's menu. Edit Clock in the menu bar, or ⌃⌥⌘F, brings it back.</span></li>
+            <li><b data-i18n="demo.s5t">Select text right under it</b><span data-i18n="demo.s5">Clicks, text selection and drag and drop go to the window underneath.</span></li>
+            <li><b data-i18n="demo.s6t">Fade out the background</b><span data-i18n="demo.s6">Opacity › Background, also from the menu bar while it is locked. On a light page, Dark Glyphs keep the bare digits crisp.</span></li>
           </ol>
           <button type="button" class="demo-toggle" id="demo-toggle" aria-pressed="false">
             <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
             <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
             <span data-i18n="demo.pause">Pause animation</span>
           </button>
-          <p class="demo-note" data-i18n="demo.note">The clock is drawn by FloaTime 1.0's own rendering code; the window and pointer are illustrations.</p>
+          <p class="demo-note" data-i18n="demo.note">The clock faces are drawn by FloaTime 1.1's own rendering code; the window, menus and pointer are illustrations.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================ 3. Faces ============================ -->
+  <!-- ============================ 3. Alarm at a time ============================ -->
+  <section class="section section-alt" id="alarm" aria-labelledby="alarm-title">
+    <div class="wrap">
+      <div class="alarm">
+        <div class="section-head alarm-head">
+          <p class="kicker ft-kicker" data-i18n="alarm.kicker">Alarm at a time</p>
+          <h2 id="alarm-title" data-i18n="alarm.h2">An alarm at the time you choose.</h2>
+          <p data-i18n="alarm.p">Choose Alarm at a time from the clock's menu or the menu bar. Large hours and minutes, each with its own arrows – or just type them. Before you start it, FloaTime tells you whether it rings today or tomorrow, and how long until then.</p>
+          <ul class="alarm-points">
+            <li data-i18n="alarm.1">The clock shows it under the time – “Alarm 10:00” – so you can see at a glance that it is set.</li>
+            <li data-i18n="alarm.2">At 10:00: a banner that stays until you dismiss it, a sound, or both. Exactly once – also when the clock is hidden or locked.</li>
+            <li data-i18n="alarm.3">If the Mac slept through it, a banner tells you when it wakes.</li>
+          </ul>
+          <img class="alarm-clock" src="/floatime/assets/alarm-clock-en.jpg" width="360" height="200" loading="lazy" data-i18n-attr="src:alarm.clock; alt:alarm.clockAlt" alt="Segment clock showing 09:18 with “Alarm 10:00” underneath.">
+        </div>
+        <figure class="mac-window alarm-editor">
+          <div class="mac-window-bar" aria-hidden="true"><i></i><i></i><i></i><b>FloaTime</b></div>
+          <img src="/floatime/assets/alarm-editor-en.png" width="400" height="371" loading="lazy" data-i18n-attr="src:alarm.editor; alt:alarm.editorAlt" alt="FloaTime's alarm editor: 10:00 in large digits, with arrows above and below the hours and the minutes, and “Rings today at 10:00 – in 42 min.”">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 4. Faces ============================ -->
   <section class="section" id="faces" aria-labelledby="faces-title">
     <div class="wrap">
       <div class="section-head">
@@ -198,7 +276,7 @@
     </div>
   </section>
 
-  <!-- ============================ 4. Finish at… ============================ -->
+  <!-- ============================ 5. Finish at… ============================ -->
   <section class="section section-alt" id="finish-at" aria-labelledby="finish-title">
     <div class="wrap">
       <div class="finish">
@@ -234,11 +312,11 @@
   <section class="section" id="features" aria-labelledby="features-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker ft-kicker" data-i18n="feat.kicker">Also in 1.0</p>
+        <p class="kicker ft-kicker" data-i18n="feat.kicker">Also in FloaTime</p>
         <h2 id="features-title" data-i18n="feat.h2">Small, and complete.</h2>
       </div>
       <ul class="feats">
-        <li><h3 data-i18n="feat.1t">Alarm at a time</h3><p data-i18n="feat.1">Before you confirm, it tells you whether it rings today or tomorrow.</p></li>
+        <li><h3 data-i18n="feat.1t">Resize from any corner</h3><p data-i18n="feat.1">Four handles appear when you point at the clock; the opposite corner stays put.</p></li>
         <li><h3 data-i18n="feat.2t">Timer</h3><p data-i18n="feat.2">In 5, 15 or 30 minutes, or any duration you choose.</p></li>
         <li><h3 data-i18n="feat.3t">Signalled once</h3><p data-i18n="feat.3">A banner, a sound or both. A deadline that passed while the Mac slept is reported as missed.</p></li>
         <li><h3 data-i18n="feat.4t">Opacity per face</h3><p data-i18n="feat.4">Digits and background set separately for each face, with light or dark glyphs.</p></li>
@@ -248,47 +326,45 @@
     </div>
   </section>
 
-  <!-- ============================ 5. Download & help ============================ -->
+  <!-- ============================ 6. Download & help ============================ -->
   <section class="section section-alt" id="download" aria-labelledby="download-title">
     <div class="wrap">
       <div class="dl">
         <div class="dl-card">
           <img src="/floatime/assets/icon.png" alt="" width="72" height="72" loading="lazy">
-          <h2 id="download-title"><span data-i18n="dl.h2">Download FloaTime</span> <span data-release="version">1.0</span></h2>
+          <h2 id="download-title"><span data-i18n="dl.h2">Download FloaTime</span> <span data-release="version">1.1</span></h2>
           <p class="dl-free" data-i18n="dl.free">Free. No account, no subscription, no licence key.</p>
-          <a class="btn btn-aqua btn-lg" href="/floatime/download/FloaTime-1.0.dmg" data-release-href>
+          <a class="btn btn-aqua btn-lg" href="/floatime/download/FloaTime-1.1.dmg" data-release-href>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
             <span data-i18n="ft.download">Download for Mac</span>
           </a>
           <dl class="dl-facts">
-            <div><dt data-i18n="dl.version">Version</dt><dd><span data-release="version">1.0</span> (<span data-i18n="dl.build">build</span> <span data-release="build">7</span>)</dd></div>
-            <div><dt data-i18n="dl.date">Released</dt><dd data-release="date">4 December 2026</dd></div>
+            <div><dt data-i18n="dl.version">Version</dt><dd><span data-release="version">1.1</span> (<span data-i18n="dl.build">build</span> <span data-release="build">9</span>)</dd></div>
+            <div><dt data-i18n="dl.date">Released</dt><dd data-release="date">5 December 2026</dd></div>
             <div><dt data-i18n="dl.req">Requires</dt><dd><span data-i18n="rel.macos">macOS</span> <span data-release="min-macos">13</span> <span data-release="min-macos-name">Ventura</span> <span data-i18n="rel.orLater">or later</span></dd></div>
             <div><dt data-i18n="dl.cpu">Processor</dt><dd><span data-i18n="release.arch.universal">Apple silicon and Intel</span> (Universal)</dd></div>
-            <div><dt data-i18n="dl.file">File</dt><dd><span data-release="file">FloaTime-1.0.dmg</span> · <span data-release="size">1.7 MB</span></dd></div>
+            <div><dt data-i18n="dl.file">File</dt><dd><span data-release="file">FloaTime-1.1.dmg</span> · <span data-release="size">2.5 MB</span></dd></div>
             <div><dt data-i18n="dl.sec">Security</dt><dd data-i18n="dl.secv">Signed with Developer ID and notarized by Apple</dd></div>
-            <div class="dl-sha"><dt>SHA-256</dt><dd><code data-release="sha256">a4782427375454efc56d831d5e5ca587c975f1f3b49865368c7426ff436bca93</code></dd></div>
+            <div class="dl-sha"><dt>SHA-256</dt><dd><code data-release="sha256">13333ff082eb3d44f7f9001dadd25cb1384fb06762cae66985d4ab68de0b6dca</code></dd></div>
           </dl>
         </div>
 
         <div class="dl-help">
           <h3 data-i18n="dl.install">Install</h3>
           <ol class="install">
-            <li><span data-i18n="dl.i1a">Open</span> <b data-release="file">FloaTime-1.0.dmg</b> <span data-i18n="dl.i1b">from your Downloads folder.</span></li>
+            <li><span data-i18n="dl.i1a">Open</span> <b data-release="file">FloaTime-1.1.dmg</b> <span data-i18n="dl.i1b">from your Downloads folder.</span></li>
             <li data-i18n="dl.i2">Drag FloaTime onto the Applications folder in the window that opens.</li>
             <li data-i18n="dl.i3">Open FloaTime from Applications. The clock appears in the top-right corner, and its icon in the menu bar – FloaTime has no Dock icon.</li>
           </ol>
           <p class="dl-small" data-i18n="dl.login">To start it with your Mac, turn on Open at login in FloaTime's Settings. To remove it, quit FloaTime from its menu bar menu and move it from Applications to the Bin.</p>
 
-          <h3 id="release-notes" data-i18n="notes.h">What's new in 1.0</h3>
-          <p class="dl-small" data-i18n="notes.p">First release.</p>
+          <h3 id="release-notes" data-i18n="notes.h">What's new in 1.1</h3>
           <ul class="notes">
-            <li data-i18n="notes.1">Floating clock above your windows, on every desktop and over full-screen apps; menu bar app with no Dock icon.</li>
-            <li data-i18n="notes.2">Four faces – Minimal, Glass, Analog and Segment – with opacity, glyphs and size for each.</li>
-            <li data-i18n="notes.3">Drag, resize and snap without taking focus; lock with click-through; Edit Clock and ⌃⌥⌘F to get it back.</li>
-            <li data-i18n="notes.4">Alarm, timer and Finish at… with time left and overtime; signalled once, also across sleep and relaunch.</li>
-            <li data-i18n="notes.5">Remembers style, size, position and display. English and Polish.</li>
+            <li data-i18n="notes.1">Resize from any corner: a handle appears in each corner while the pointer is over the clock, and the opposite corner stays put.</li>
+            <li data-i18n="notes.2">A new time editor for Alarm at a time, Finish at… and the custom timer: large hours and minutes in the middle, each with its own arrows (hold to repeat), AM/PM in 12-hour mode, and keyboard control – arrows to change and switch, digits to type.</li>
+            <li data-i18n="notes.3">Segment: the digits are centred exactly in the clock.</li>
           </ul>
+          <p class="dl-small" data-i18n="notes.prev">1.0 (4 December 2026): first release.</p>
 
           <h3 data-i18n="priv.h">Privacy</h3>
           <p class="dl-small" data-i18n="priv.p">FloaTime works offline. It has no account, makes no network connections and collects no data; your settings stay in the macOS preferences on your Mac.</p>
@@ -300,7 +376,7 @@
     </div>
   </section>
 
-  <!-- ============================ 6. More apps ============================ -->
+  <!-- ============================ 7. More apps ============================ -->
   <section class="section" aria-labelledby="more-title">
     <div class="wrap">
       <div class="more-head">
